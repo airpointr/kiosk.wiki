@@ -6,7 +6,7 @@ WebSocket-SDKs are available for most programming languages. Digital signage app
 
 The code shown below was copied from the HTML5 example. It uses [jQuery](https://jquery.com/) to interface with the WebBrowser.
 
-´´´javascript
+```javascript
 $(document).ready(function() {
 	// create AirPointr object
 	// the optional gesture callback may be used to react on any gesture events such as
@@ -37,4 +37,4 @@ $(document).ready(function() {
 		}); 
 	})
 }
-´´´
+```
