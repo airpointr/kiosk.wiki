@@ -1,8 +1,6 @@
-# Click-Gesture
-
 A “click” gesture should be raised if the user hovers a “clickable” user element. The software package does not know about “clickable” user elements. Thus the third party software has to tell the software package that the pointer has hovered a “clickable” user element. The already established WebSocket connection is used to transmit a “click” event from the third party application to the software package.
 
-# Message Format
+## Message Format
 
 Each message is encoded in a JSON object with following attributes:
 
@@ -16,4 +14,4 @@ Each message is encoded in a JSON object with following attributes:
     "type": "click",
     "click": false
 }
-````
+```
