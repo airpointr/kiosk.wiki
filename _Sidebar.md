@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Application]]
 * [[API]]
  * [[Connection]]
  * [[Click]]
