@@ -1,57 +1,40 @@
-# Connection-Handling
+The application provides a WebSocket-server that listens on port 8081. As an application connects to that WebSocket, it will receive gesture updates using a JSON-encoded message format.
 
-MYESTRO AirPointr consists of a sensor module and a software package that recognizes gestures and provides them to third party applications. The software package includes a WebSocket server that listens on port 8081. As a client connects to the server, it will continuously receive gesture messages encoded as JSON.
+WebSocket-SDKs are available for most programming languages. Digital signage applications are often written in HTML5/Javascript. The provided HTML5 example provides an easy-to-use SDK for HTML5 applications.
 
-The software package can be configured using a user interface. The configuration can be saved and will be loaded automatically on application startup.
+## Getting Started
 
-## Gesture Messages
+The code shown below was copied from the HTML5 example. It uses [jQuery](https://jquery.com/) to interface with the WebBrowser.
 
-A gesture message will be transmitted periodically to all clients. It holds information about the relative pointer position and detected swipes. Each message is encoded as JSON. 
+´´´javascript
+$(document).ready(function() {
+	// create AirPointr object
+	// the optional gesture callback may be used to react on any gesture events such as
+	// pointer and swipes events. In this example, we use the native pointer and swipe
+	// events provides by AirPointr.
 
-Note: If enabled, the software package will simulate the native mouse-pointer as well as keyboard-events.
-
-## Message Format
-
-Each message is encoded in a JSON object with following attributes:
-
-* “type”: _string_ - Gesture messages have the type “pointer”.
-* “active”: _boolean_ - Holds if the pointer is detected and being tracked. Note: If the pointer is lost, it will go back to the relative position (0.5, 0.5).
-* “click”: _boolean_ - Holds true if a click was raised. Please see section “Click-Gesture” for more information how a “click” will be generated.
-* “x”: _number_ [0 .. 1]
-* “y”: _number_ [0 .. 1] - Relative position of the mouse cursor. The top-left position is defined as (0, 0) and the bottom-right position is defined (1, 1). If enabled in the configuration, the native mouse will be simulated.
-* “leftSwipe”: _boolean_
-* “rightSwipe”: _boolean_ - Holds true if a left or right swipe has been detected. If enabled, keyboard events (left-key, right-key) will be simulated.
-
-## Example
-
-```javascript
-{
-    "type": "pointer",
-    "active": true,
-    "x": 0.5,
-    "y": 0.25,
-    "click": false,
-    "leftSwipe": false,
-    "rightSwipe": false
+	// see https://github.com/airpointr/kiosk/blob/master/examples/HTML5/js/airpointr.js
+	var airpointr = new AirPointr();
+	airpointr.connect();
+	
+	// register a keydown event handler and show "swipes"
+	$(document).keydown(function(event) {
+		if(event.which === 37) { // left arrow key
+			$('#left').show(complete = function() { $('#left').hide(2500); });
+		} else if(event.which === 39) { // right arrow key
+			$('#right').show(complete = function() { $('#right').hide(2500); });
+		}
+	});
+	
+	// add hover function to all links and make them "clickable" by AirPointr
+	$("a").each(function() {
+		var link = $(this);
+		link.bind('mouseenter', function(evnt) {
+			airpointr.send('{"type": "click", "active": true}');
+		});
+		link.bind('mouseleave', function(evnt) {
+			airpointr.send('{"type": "click", "active": false}');
+		}); 
+	})
 }
-```
-
-# Click-Gesture
-
-A “click” gesture should be raised if the user hovers a “clickable” user element. The software package does not know about “clickable” user elements. Thus the third party software has to tell the software package that the pointer has hovered a “clickable” user element. The already established WebSocket connection is used to transmit a “click” event from the third party application to the software package.
-
-# Message Format
-
-Each message is encoded in a JSON object with following attributes:
-
-* “type”: _string_ - Click messages have the type “click”.
-* “active”: _boolean_ - Holds true the pointer has hovered a “clickable” element. Thus the software application will wait the configured time until a click is raised. If enabled in the configuration a left-mouse-click will be simulated. Note: If the user has left the “clickable” element, a click-message with active = false should be sent. Thus the “click”-process will be stopped immediately.
-
-## Example
-
-```javascript
-{
-    "type": "click",
-    "click": false
-}
-````
+´´´
