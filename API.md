@@ -4,7 +4,7 @@ WebSocket-SDKs are available for most programming languages. Digital signage app
 
 ## Getting Started
 
-The code shown below was copied from the HTML5 example. It uses [jQuery](https://jquery.com/) to interface with the WebBrowser.
+The code shown below was copied from the HTML5 example. It uses [jQuery](https://jquery.com/) to interface with the WebBrowser. The [AirPointr HTML5 SDK](https://github.com/airpointr/kiosk/blob/master/examples/HTML5/js/airpointr.js) is used to automatically setup the WebSocket connection. For this example, the application was configured to simulate mouse and keyboard events. Thus we can use jQuery to handle mouse "mouse-enter/leave" and keyboard "keydown" events. As we reached a link, we tell the application to start the "click"-animation. A "click" will be handled just like a normal mouse click.
 
 ```javascript
 $(document).ready(function() {
@@ -12,8 +12,6 @@ $(document).ready(function() {
 	// the optional gesture callback may be used to react on any gesture events such as
 	// pointer and swipes events. In this example, we use the native pointer and swipe
 	// events provides by AirPointr.
-
-	// see https://github.com/airpointr/kiosk/blob/master/examples/HTML5/js/airpointr.js
 	var airpointr = new AirPointr();
 	airpointr.connect();
 	
@@ -36,5 +34,17 @@ $(document).ready(function() {
 			airpointr.send('{"type": "click", "active": false}');
 		}); 
 	})
+
+	// when the box was clicked, place it somewhere else and change its color
+	var box = $('#box'); // <a id="box" ></a>
+	box.click(function(evnt) {
+		box.css({
+			left: Math.random() * ($(window).width() - box.width()),
+			top: Math.random() * ($(window).height() - box.height()),
+			'background-color': 'rgb(' + parseInt(Math.random() * 255) + ',' +
+				parseInt(Math.random() * 255) + ',' +
+				parseInt(Math.random() * 255) + ')'
+		});
+	});
 }
 ```
