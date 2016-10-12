@@ -1,5 +1,6 @@
 * [[Home]]
-* [[Application]]
+* [[Settings]]
+  * [[Advanced]]
 * [[API]]
  * [[Connection]]
  * [[Click]]
