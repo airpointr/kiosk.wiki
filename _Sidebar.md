@@ -1,6 +1,4 @@
 * [[Home]]
-* [[Settings]]
-  * [[Advanced]]
 * [[API]]
  * [[Connection]]
  * [[Click]]
