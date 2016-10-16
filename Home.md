@@ -1,4 +1,4 @@
-# MYESTRO AirPointr - Interactive Shopping Window
+# Interactive Shopping Window
 
 MYESTRO has developed a system that enables interactive store fronts. Your digital signage application can now be controlled by your customer through the shopping window using natural and intuitive gestures.
 
